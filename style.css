@@ -1,0 +1,729 @@
+@charset "UTF-8";
+
+/* ==================================================
+   1. デザイン変数
+================================================== */
+
+:root {
+  --color-background: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-text: #172033;
+  --color-text-subtle: #68738a;
+  --color-text-faint: #96a0b4;
+
+  --color-primary: #1f447c;
+  --color-primary-dark: #173866;
+  --color-primary-soft: #e9eef8;
+  --color-primary-border: #aebed8;
+
+  --color-accent: #f26322;
+  --color-accent-soft: #fff0e9;
+  --color-accent-border: #ffd5c2;
+
+  --color-input: #f1f4fa;
+  --color-border: #dce2ec;
+  --color-error: #c93838;
+
+  --shadow-card:
+    0 1px 2px rgba(25, 40, 70, 0.08),
+    0 4px 12px rgba(25, 40, 70, 0.05);
+
+  --radius-small: 10px;
+  --radius-medium: 14px;
+  --radius-large: 18px;
+
+  --content-width: 680px;
+
+  --font-sans:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Noto Sans JP",
+    "Yu Gothic UI",
+    "Yu Gothic",
+    Meiryo,
+    sans-serif;
+
+  --font-number:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    Menlo,
+    monospace;
+}
+
+/* ==================================================
+   2. リセット・基本設定
+================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+input {
+  min-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==================================================
+   3. ヘッダー
+================================================== */
+
+.app-header {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.app-header__inner {
+  width: min(100% - 32px, var(--content-width));
+  margin: 0 auto;
+  padding: 28px 0 26px;
+}
+
+.app-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.app-title__accent {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 25px;
+  margin-top: 3px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.app-title__heading {
+  margin-bottom: 5px;
+  font-size: clamp(1.2rem, 4vw, 1.55rem);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.app-title__temporary {
+  margin-left: 5px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.65em;
+  font-weight: 500;
+}
+
+.app-title__description {
+  max-width: 600px;
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.79rem;
+  line-height: 1.75;
+}
+
+/* ==================================================
+   4. 共通レイアウト
+================================================== */
+
+.app-main {
+  width: min(100% - 24px, var(--content-width));
+  margin: 0 auto;
+  padding: 22px 0 48px;
+}
+
+.card {
+  padding: 20px 17px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.card + .card {
+  margin-top: 14px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.section-title__bar {
+  flex: 0 0 auto;
+  width: 5px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+
+.section-title--accent .section-title__bar {
+  background: var(--color-accent);
+}
+
+/* ==================================================
+   5. フォーム
+================================================== */
+
+.form-group {
+  margin: 0;
+}
+
+.form-group + .form-group {
+  margin-top: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.form-grid .form-group + .form-group {
+  margin-top: 0;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--color-text-subtle);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.form-label__unit {
+  margin-left: 3px;
+  color: var(--color-text-faint);
+  font-size: 0.88em;
+  font-weight: 500;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid #cad4e4;
+  border-radius: var(--radius-medium);
+  outline: none;
+  background: var(--color-input);
+  color: var(--color-text);
+  font-size: 0.92rem;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.form-control:hover {
+  border-color: #aebbd0;
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(31, 68, 124, 0.14);
+}
+
+.form-control[aria-invalid="true"] {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(201, 56, 56, 0.1);
+}
+
+.form-control--number {
+  padding-right: 38px;
+}
+
+.number-input {
+  position: relative;
+}
+
+.number-input__unit {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  color: var(--color-text-subtle);
+  font-size: 0.72rem;
+  pointer-events: none;
+}
+
+.form-help {
+  margin: 8px 0 0;
+  color: var(--color-text-faint);
+  font-size: 0.65rem;
+  line-height: 1.7;
+}
+
+.form-error {
+  margin: 7px 0 0;
+  color: var(--color-error);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.form-error--summary {
+  padding: 10px 12px;
+  border: 1px solid #f1bebe;
+  border-radius: var(--radius-small);
+  background: #fff3f3;
+}
+
+.primary-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 12px 20px;
+  border-radius: var(--radius-medium);
+  background: var(--color-primary);
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.15s ease;
+}
+
+.primary-button:hover {
+  background: var(--color-primary-dark);
+  box-shadow: 0 4px 10px rgba(23, 56, 102, 0.18);
+}
+
+.primary-button:active {
+  transform: translateY(1px);
+}
+
+.primary-button:focus-visible {
+  outline: 3px solid rgba(31, 68, 124, 0.26);
+  outline-offset: 3px;
+}
+
+/* ==================================================
+   6. 初期状態
+================================================== */
+
+.initial-state {
+  padding: 56px 16px 76px;
+  text-align: center;
+}
+
+.initial-state__icon {
+  margin-bottom: 14px;
+  color: var(--color-primary);
+  font-size: 2rem;
+  filter: grayscale(1);
+  opacity: 0.22;
+}
+
+.initial-state__text {
+  margin-bottom: 0;
+  color: var(--color-text-subtle);
+  font-size: 0.75rem;
+}
+
+/* ==================================================
+   7. 結果エリア
+================================================== */
+
+.result-area {
+  margin-top: 14px;
+}
+
+.result-label,
+.realtime-counter__label {
+  margin-bottom: 0;
+  color: var(--color-text-subtle);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.elapsed-days {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.elapsed-days__value {
+  margin: 2px 0 0;
+  color: var(--color-primary);
+  font-family: var(--font-number);
+  font-size: clamp(2.6rem, 12vw, 3.7rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.elapsed-days__unit {
+  margin-left: 6px;
+  color: var(--color-text-subtle);
+  font-family: var(--font-sans);
+  font-size: 0.34em;
+  letter-spacing: 0;
+}
+
+.realtime-counter {
+  padding: 20px 12px 17px;
+  border-radius: var(--radius-large);
+  background: var(--color-primary);
+  text-align: center;
+}
+
+.realtime-counter__label {
+  margin-bottom: 11px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.realtime-counter__values {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.realtime-counter__item {
+  min-width: 0;
+  text-align: center;
+}
+
+.realtime-counter__number {
+  display: block;
+  color: #ffffff;
+  font-family: var(--font-number);
+  font-size: clamp(1.65rem, 8vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.realtime-counter__unit {
+  display: block;
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 0.55rem;
+}
+
+.realtime-counter__separator {
+  padding-top: 2px;
+  color: rgba(255, 255, 255, 0.32);
+  font-family: var(--font-number);
+  font-size: clamp(1.35rem, 7vw, 2.2rem);
+  line-height: 1;
+}
+
+.time-breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.time-stat {
+  min-width: 0;
+  padding: 13px 7px 10px;
+  border-radius: var(--radius-medium);
+  text-align: center;
+}
+
+.time-stat--sleep {
+  background: #f0f2f7;
+  color: #52617b;
+}
+
+.time-stat--constraint {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.time-stat--free {
+  border: 1.5px solid var(--color-primary-border);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.time-stat__title {
+  min-height: 34px;
+  margin-bottom: 7px;
+  font-size: 0.61rem;
+  line-height: 1.35;
+}
+
+.time-stat__value {
+  max-width: 100%;
+  margin-bottom: 1px;
+  overflow: hidden;
+  font-family: var(--font-number);
+  font-size: clamp(1rem, 5.7vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time-stat--free .time-stat__value {
+  font-size: clamp(1.05rem, 6vw, 1.58rem);
+}
+
+.time-stat__unit {
+  margin-bottom: 0;
+  font-size: 0.55rem;
+  opacity: 0.72;
+}
+
+.time-stat__minutes {
+  margin: 8px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid currentColor;
+  font-size: 0.58rem;
+  opacity: 0.5;
+}
+
+/* ==================================================
+   8. 資格一覧
+================================================== */
+
+.information-box {
+  margin-bottom: 11px;
+  padding: 10px 12px;
+  border-radius: var(--radius-small);
+  background: var(--color-primary-soft);
+  color: #6c7890;
+  font-size: 0.64rem;
+  line-height: 1.7;
+}
+
+.qualification-summary {
+  margin-bottom: 12px;
+  color: var(--color-text-subtle);
+  font-size: 0.75rem;
+}
+
+.qualification-summary strong {
+  margin: 0 3px;
+  color: var(--color-primary);
+  font-family: var(--font-number);
+}
+
+.qualification-group {
+  margin-top: 18px;
+}
+
+.qualification-list-title {
+  margin-bottom: 8px;
+  color: rgba(31, 68, 124, 0.72);
+  font-size: 0.63rem;
+  letter-spacing: 0.06em;
+}
+
+.qualification-list-title--accent {
+  color: rgba(242, 99, 34, 0.82);
+}
+
+.qualification-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qualification-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--color-primary-soft);
+}
+
+.qualification-item--upcoming {
+  border: 1px solid var(--color-accent-border);
+  background: #fff9f6;
+}
+
+.qualification-item__name {
+  min-width: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.qualification-item__status {
+  flex: 0 0 auto;
+  color: var(--color-text-subtle);
+  font-family: var(--font-number);
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
+
+.qualification-item--upcoming .qualification-item__status {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.empty-message {
+  margin-bottom: 0;
+  color: var(--color-text-subtle);
+  font-size: 0.75rem;
+}
+
+.disclaimer {
+  margin: 24px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-faint);
+  font-size: 0.58rem;
+  line-height: 1.8;
+}
+
+/* ==================================================
+   9. タブレット・PC
+================================================== */
+
+@media (min-width: 640px) {
+  .app-header__inner {
+    padding-top: 36px;
+    padding-bottom: 34px;
+  }
+
+  .app-title__accent {
+    height: 30px;
+  }
+
+  .app-title__description {
+    font-size: 0.88rem;
+  }
+
+  .app-main {
+    padding-top: 32px;
+    padding-bottom: 64px;
+  }
+
+  .card {
+    padding: 28px 30px;
+  }
+
+  .section-title {
+    margin-bottom: 24px;
+    font-size: 1rem;
+  }
+
+  .form-label {
+    font-size: 0.82rem;
+  }
+
+  .form-help {
+    font-size: 0.72rem;
+  }
+
+  .time-breakdown {
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .time-stat {
+    padding: 17px 12px 12px;
+  }
+
+  .time-stat__title {
+    font-size: 0.7rem;
+  }
+
+  .qualification-item {
+    min-height: 46px;
+    padding: 10px 14px;
+  }
+
+  .qualification-item__name {
+    font-size: 0.8rem;
+  }
+
+  .qualification-item__status {
+    font-size: 0.68rem;
+  }
+}
+
+/* ==================================================
+   10. 狭いスマートフォン
+================================================== */
+
+@media (max-width: 390px) {
+  .app-main {
+    width: min(100% - 16px, var(--content-width));
+  }
+
+  .card {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .form-grid {
+    gap: 8px;
+  }
+
+  .form-label {
+    font-size: 0.69rem;
+  }
+
+  .form-control {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .form-control--number {
+    padding-right: 32px;
+  }
+
+  .number-input__unit {
+    right: 10px;
+  }
+
+  .time-breakdown {
+    gap: 6px;
+  }
+
+  .time-stat {
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+}

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="生年月日や任意の開始日からの経過時間と、睡眠・拘束時間を差し引いた推定自由時間を表示するカウンターです。"
+  >
+  <title>人生時間カウンター（仮）</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="app-title">
+        <span class="app-title__accent" aria-hidden="true"></span>
+
+        <div>
+          <h1 class="app-title__heading">
+            人生時間カウンター
+            <span class="app-title__temporary">（仮）</span>
+          </h1>
+
+          <p class="app-title__description">
+            生まれてから今日まで、あなたが自由に使えた時間はどれくらい？
+            睡眠と拘束時間を差し引いた「本当の自由時間」を可視化します。
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- 入力エリア -->
+    <section class="card input-card" aria-labelledby="settings-title">
+      <h2 id="settings-title" class="section-title">
+        <span class="section-title__bar" aria-hidden="true"></span>
+        計測条件を設定する
+      </h2>
+
+      <form id="counter-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="start-date">
+            生年月日
+          </label>
+
+          <input
+            class="form-control"
+            type="date"
+            id="start-date"
+            name="startDate"
+            autocomplete="bday"
+            aria-describedby="start-date-help start-date-error"
+          >
+
+          <p id="start-date-help" class="form-help">
+            例：生年月日を入力すれば人生全体の時間、特定の日付を入力すれば学習開始からの時間を計測できます。
+          </p>
+
+          <p
+            id="start-date-error"
+            class="form-error"
+            role="alert"
+            aria-live="polite"
+            hidden
+          ></p>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="sleep-hours">
+              平均睡眠時間
+              <span class="form-label__unit">（h/日）</span>
+            </label>
+
+            <div class="number-input">
+              <input
+                class="form-control form-control--number"
+                type="number"
+                id="sleep-hours"
+                name="sleepHours"
+                value="7"
+                min="0"
+                max="24"
+                step="0.5"
+                inputmode="decimal"
+                aria-describedby="sleep-hours-error"
+              >
+              <span class="number-input__unit" aria-hidden="true">h</span>
+            </div>
+
+            <p
+              id="sleep-hours-error"
+              class="form-error"
+              role="alert"
+              aria-live="polite"
+              hidden
+            ></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="constraint-hours">
+              平均拘束時間
+              <span class="form-label__unit">（h/日）</span>
+            </label>
+
+            <div class="number-input">
+              <input
+                class="form-control form-control--number"
+                type="number"
+                id="constraint-hours"
+                name="constraintHours"
+                value="8"
+                min="0"
+                max="24"
+                step="0.5"
+                inputmode="decimal"
+                aria-describedby="constraint-hours-error"
+              >
+              <span class="number-input__unit" aria-hidden="true">h</span>
+            </div>
+
+            <p
+              id="constraint-hours-error"
+              class="form-error"
+              role="alert"
+              aria-live="polite"
+              hidden
+            ></p>
+          </div>
+        </div>
+
+        <p
+          id="form-error"
+          class="form-error form-error--summary"
+          role="alert"
+          aria-live="polite"
+          hidden
+        ></p>
+
+        <button id="calculate-button" class="primary-button" type="submit">
+          計算する
+        </button>
+      </form>
+    </section>
+
+    <!-- 初期案内 -->
+    <section id="initial-state" class="initial-state" aria-live="polite">
+      <div class="initial-state__icon" aria-hidden="true">⏱</div>
+      <p class="initial-state__text">
+        生年月日と条件を入力して「計算する」を押してください。
+      </p>
+    </section>
+
+    <!-- 計算結果 -->
+    <div id="result-area" class="result-area" hidden>
+      <section class="card" aria-labelledby="elapsed-title">
+        <h2 id="elapsed-title" class="section-title">
+          <span class="section-title__bar" aria-hidden="true"></span>
+          生まれてからの経過時間
+        </h2>
+
+        <div class="elapsed-days">
+          <p class="result-label">経過日数</p>
+
+          <p class="elapsed-days__value">
+            <span id="elapsed-days">0</span>
+            <span class="elapsed-days__unit">日目</span>
+          </p>
+        </div>
+
+        <div class="realtime-counter" aria-live="polite" aria-atomic="true">
+          <p class="realtime-counter__label">
+            経過時間（リアルタイム）
+          </p>
+
+          <div class="realtime-counter__values">
+            <div class="realtime-counter__item">
+              <span id="elapsed-hours" class="realtime-counter__number">0</span>
+              <span class="realtime-counter__unit">時間</span>
+            </div>
+
+            <span class="realtime-counter__separator" aria-hidden="true">:</span>
+
+            <div class="realtime-counter__item">
+              <span id="elapsed-minutes" class="realtime-counter__number">00</span>
+              <span class="realtime-counter__unit">分</span>
+            </div>
+
+            <span class="realtime-counter__separator" aria-hidden="true">:</span>
+
+            <div class="realtime-counter__item">
+              <span id="elapsed-seconds" class="realtime-counter__number">00</span>
+              <span class="realtime-counter__unit">秒</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="time-breakdown">
+          <article class="time-stat time-stat--sleep">
+            <h3 class="time-stat__title">
+              推定<br>睡眠時間
+            </h3>
+
+            <p class="time-stat__value">
+              <span id="sleep-total-hours">0</span>
+            </p>
+            <p class="time-stat__unit">時間</p>
+
+            <p class="time-stat__minutes">
+              <span id="sleep-total-minutes">00</span>分
+            </p>
+          </article>
+
+          <article class="time-stat time-stat--constraint">
+            <h3 class="time-stat__title">
+              推定<br>拘束時間
+            </h3>
+
+            <p class="time-stat__value">
+              <span id="constraint-total-hours">0</span>
+            </p>
+            <p class="time-stat__unit">時間</p>
+
+            <p class="time-stat__minutes">
+              <span id="constraint-total-minutes">00</span>分
+            </p>
+          </article>
+
+          <article class="time-stat time-stat--free">
+            <h3 class="time-stat__title">
+              推定<br>自由時間
+            </h3>
+
+            <p class="time-stat__value">
+              <span id="free-total-hours">0</span>
+            </p>
+            <p class="time-stat__unit">時間</p>
+
+            <p class="time-stat__minutes">
+              <span id="free-total-minutes">00</span>分
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 資格比較 -->
+      <section class="card" aria-labelledby="qualification-title">
+        <h2 id="qualification-title" class="section-title section-title--accent">
+          <span class="section-title__bar" aria-hidden="true"></span>
+          自由時間で取れる資格
+        </h2>
+
+        <p class="information-box">
+          人生全体で計算した場合は「すでに確保できたはずの時間」、
+          特定の開始日からの場合は「これまでに確保できた時間」の目安となります。
+        </p>
+
+        <p class="qualification-summary">
+          あなたの推定自由時間は
+          <strong>
+            <span id="qualification-free-hours">0</span>時間
+          </strong>
+          です。
+        </p>
+
+        <div id="achievable-section">
+          <h3 class="qualification-list-title">達成可能な資格</h3>
+
+          <ul id="achievable-list" class="qualification-list">
+            <!-- JavaScriptでli要素を追加する想定 -->
+          </ul>
+
+          <p id="no-achievable-message" class="empty-message" hidden>
+            まだ自由時間が少ないですが、これからです。
+          </p>
+        </div>
+
+        <div id="upcoming-section" class="qualification-group" hidden>
+          <h3 class="qualification-list-title qualification-list-title--accent">
+            次に目指せる資格
+          </h3>
+
+          <ul id="upcoming-list" class="qualification-list">
+            <!-- JavaScriptでli要素を追加する想定 -->
+          </ul>
+        </div>
+
+        <p class="disclaimer">
+          本ツールはすべて概算です。うるう年を含む経過時間は入力された日付と現在日時の差から計算しますが、
+          睡眠・拘束時間は入力値を均等配分した推定値です。
+          資格の必要学習時間には個人差があり、表示値は参考値です。
+          本ツールの表示内容を根拠とした判断について、制作者は責任を負いません。
+        </p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
